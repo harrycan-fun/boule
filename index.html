@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangolin Boule – Waldblick Mahlow</title>
+  <style>
+    /* ── Grundfarben ── */
+    :root {
+      --sand:       #e8d9b0;
+      --sand-dark:  #c9b97a;
+      --green:      #4a7c3f;
+      --green-light:#6aab5e;
+      --green-dark: #2f5228;
+      --text:       #2c2c2c;
+      --white:      #fdfaf3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--sand);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── Header mit eigenem Pangolin ── */
+    header {
+      background-color: var(--green-dark);
+      color: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      border-bottom: 5px solid var(--sand-dark);
+      gap: 1rem;
+    }
+
+    .pangolin-logo {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--sand);
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      position: relative;
+      transform: scaleX(-1); /* schaut nach rechts */
+    }
+
+    .pangolin-logo .body {
+      width: 40px;
+      height: 35px;
+      background: var(--green-dark);
+      border-radius: 50% 50% 40% 40%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pangolin-logo .head {
+      width: 20px;
+      height: 20px;
+      background: var(--sand);
+      border-radius: 50%;
+      position: absolute;
+      top: -8px;
+      left: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pangolin-logo .eye {
+      width: 4px;
+      height: 4px;
+      background: var(--text);
+      border-radius: 50%;
+      position: absolute;
+      top: 4px;
+      left: 6px;
+    }
+
+    .pangolin-logo .nose {
+      width: 6px;
+      height: 3px;
+      background: var(--text);
+      border-radius: 2px;
+      position: absolute;
+      top: 10px;
+      left: 8px;
+    }
+
+    .pangolin-logo .tail {
+      width: 15px;
+      height: 20px;
+      background: var(--green-dark);
+      border-radius: 5px 5px 0 0;
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      transform: rotate(-30deg);
+    }
+
+    .pangolin-logo .scales {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent 50%, var(--green) 50%);
+      background-size: 8px 8px;
+      opacity: 0.4;
+    }
+
+    .header-text {
+      font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+      letter-spacing: 0.05em;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .header-text span {
+      display: block;
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--sand-dark);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Seitenüberschrift (abgesetzt) ── */
+    .page-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--green-dark);
+      margin: 1.5rem 0 0.5rem;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      background-color: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-left: 6px solid var(--green);
+    }
+
+    /* ── Hauptinhalt ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* ── Karten / Sektionen ── */
+    .card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      border-left: 6px solid var(--green);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Nächster Termin ── */
+    .termin-box {
+      background-color: var(--green);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .termin-box h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+      color: var(--sand);
+    }
+
+    .termin-datum {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: bold;
+      color: var(--sand);
+      margin-bottom: 0.3rem;
+    }
+
+    .termin-uhrzeit {
+      font-size: 1.1rem;
+      color: var(--sand-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .termin-hinweis {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--sand-dark);
+    }
+
+    /* ── Karte ── */
+    .map-wrapper {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 3px solid var(--sand-dark);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 380px;
+      display: block;
+      border: none;
+    }
+
+    /* ── Info-Liste ── */
+    .info-liste {
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-liste li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--sand-dark);
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .info-liste li:last-child {
+      border-bottom: none;
+    }
+
+      .info-liste .icon {
+      font-size: 1.1rem;
+      min-width: 1.5rem;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background-color: var(--green-dark);
+      color: var(--sand-dark);
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER mit eigenem Pangolin (nach rechts schauend) ══ -->
+  <header>
+    <div class="pangolin-logo">
+      <div class="body">
+        <div class="head">
+          <div class="eye"></div>
+          <div class="nose"></div>
+        </div>
+        <div class="tail"></div>
+        <div class="scales"></div>
+      </div>
+    </div>
+    <div class="header-text">
+      <span>Pangolin Boule</span>
+      <span>Waldblick Mahlow</span>
+    </div>
+  </header>
+
+  <!-- ══ SEITENÜBERSCHRIFT (abgesetzt) ══ -->
+  <h1 class="page-title">Boule – Waldblick Mahlow</h1>
+
+  <main>
+
+    <!-- ══ NÄCHSTER TERMIN ══ -->
+    <div class="termin-box">
+      <h2>🗓 Nächster Termin</h2>
+      <div class="termin-datum">Sonntag, 22. März 2026</div>
+      <div class="termin-uhrzeit">⏰ 15:00 Uhr</div>
+      <div class="termin-hinweis">Treffpunkt am Bouleplatz · Bei Regen entfällt der Termin</div>
+    </div>
+
+    <!-- ══ LAGEPLAN (exakt auf OSM-Way 832899311, OT Waldblick) ══ -->
+    <div class="card">
+      <h2>📍 Spielort</h2>
+      <p style="margin-bottom:1rem;">
+        Bouleplatz im Dreieck Arcostr. / Menzelstr. / Hans-Thoma-Str., OT Waldblick<br>
+        <small>Nahe der Stadtgrenze zu Berlin</small>
+      </p>
+      <div class="map-wrapper">
+        <iframe
+          src="https://www.openstreetmap.de/karte/?zoom=18&lat=52.37294&lon=13.39478&layers=B00"
+          allowfullscreen
+          loading="lazy"
+          title="Bouleplatz Waldblick, Hans-Thoma-Str. (OSM-Way 832899311)">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- ══ INFOS ══ -->
+    <div class="card">
+      <h2>ℹ️ Infos</h2>
+      <ul class="info-liste">
+        <li>
+          <span class="icon">🎯</span>
+          <span>Offenes Spiel – alle Niveaus willkommen, <strong>Kugeln sind nicht immer da</strong></span>
+        </li>
+        <li>
+          <span class="icon">👟</span>
+          <span>Festes Schuhwerk empfohlen</span>
+        </li>
+        <li>
+          <span class="icon">🌦️</span>
+          <span>Bei schlechtem Wetter bitte vorher Rückmeldung einholen</span>
+        </li>
+        <li>
+          <span class="icon">📬</span>
+          <span>Kontakt: Harrycan<!-- E-Mail oder Name hier eintragen --></span>
+        </li>
+      </ul>
+    </div>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    &copy; 2026 Pangolin Boule – Waldblick Mahlow &nbsp;|&nbsp; Kein Verein, kein Stress – einfach spielen
+  </footer>
+
+</body>
+</html>
